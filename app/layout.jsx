@@ -5,6 +5,8 @@ import Link from "next/link";
 import Header from "./components/Header";
 import { baseMetadata, businessName, defaultImage, siteUrl } from "./lib/seo";
 import Script from "next/script";
+import { preload } from "react-dom";
+import { conditionPages, servicePages } from "./lib/site-content";
 
 const playfair = Playfair_Display({
   subsets: ["latin"],
@@ -20,15 +22,29 @@ const plusJakarta = Plus_Jakarta_Sans({
 
 export const metadata = baseMetadata;
 
+const serviceSchema = [
+  { name: "Acupuncture", path: "/acupuncture" },
+  { name: "Cupping", path: "/cupping" },
+  { name: "Ayurveda", path: "/ayurveda" },
+  { name: "Herbal Medicine", path: "/herbal-medicine" },
+  { name: "Nutrition Therapy", path: "/nutrition-therapy" },
+].map((service) => ({
+  "@type": "MedicalTherapy",
+  name: service.name,
+  url: `${siteUrl}${service.path}`,
+}));
+
 const localBusinessSchema = {
   "@context": "https://schema.org",
-  "@type": "LocalBusiness",
+  "@type": "MedicalClinic",
   "@id": `${siteUrl}#localbusiness`,
   name: businessName,
+  alternateName: "3 Pillars Acupuncture & Holistic Health",
   url: siteUrl,
   description:
-    "Acupuncture, Ayurveda, and herbal medicine in Wheat Ridge, CO. Personalized holistic care and wellness services.",
+    "Acupuncture, Ayurveda, herbal medicine, and nutrition therapy in Wheat Ridge, CO. Personalized holistic care and wellness services.",
   image: defaultImage,
+  logo: `${siteUrl}/assets/images/3-Pillars-Logo-V-2.png`,
   telephone: "+1-720-232-7036",
   email: "alana@3pillarsholistichealth.com",
   address: {
@@ -39,7 +55,21 @@ const localBusinessSchema = {
     postalCode: "80033",
     addressCountry: "US",
   },
-  areaServed: "Wheat Ridge, CO",
+  areaServed: ["Wheat Ridge", "Arvada", "Lakewood", "Golden", "Denver"].map((city) => ({
+    "@type": "City",
+    name: `${city}, CO`,
+  })),
+  availableService: serviceSchema,
+  employee: {
+    "@type": "Person",
+    name: "Alana Foeller",
+    jobTitle: "Licensed Acupuncturist",
+    url: `${siteUrl}/about`,
+  },
+  sameAs: [
+    "https://www.facebook.com/people/3-Pillars-Acupuncture-Holistic-Health/61558587860628/",
+    "https://www.instagram.com/3pillarsholistichealth/",
+  ],
 };
 
 const SITEPILOT_POSTHOG_TOKEN = "phc_n6Lz7n84pwzx3znBRdr6WizGostEeXkmnfCykSdzLg69";
@@ -240,6 +270,9 @@ function buildSitePilotPageviewScript() {
 }
 
 export default function RootLayout({ children }) {
+  // The hero background image is the largest element on most pages; fetch it early.
+  preload("/assets/images/3-pillars-hero.webp", { as: "image", fetchPriority: "high" });
+
   return (
     <html lang="en">
       <body className={`${plusJakarta.variable} ${playfair.variable}`}>
@@ -378,13 +411,34 @@ export default function RootLayout({ children }) {
             </div>
 
             <div className="footer-nav">
+              <p className="footer-heading">Services</p>
+              <nav aria-label="Footer services">
+                {servicePages.map((page) => (
+                  <Link href={page.href} key={page.href}>
+                    {page.label}
+                  </Link>
+                ))}
+                <Link href="/acupuncture-lakewood-co">Acupuncture Near Lakewood</Link>
+              </nav>
+            </div>
+
+            <div className="footer-nav">
+              <p className="footer-heading">Conditions</p>
+              <nav aria-label="Footer conditions">
+                {conditionPages.map((page) => (
+                  <Link href={page.href} key={page.href}>
+                    {page.label}
+                  </Link>
+                ))}
+                <Link href="/conditions">All Conditions</Link>
+              </nav>
+            </div>
+
+            <div className="footer-nav">
               <p className="footer-heading">Explore</p>
               <nav aria-label="Footer navigation">
                 <Link href="/">Home</Link>
                 <Link href="/about">About</Link>
-                <Link href="/acupuncture">Acupuncture</Link>
-                <Link href="/ayurveda">Ayurveda</Link>
-                <Link href="/herbal-medicine">Herbal Medicine</Link>
                 <Link href="/contact">Contact</Link>
                 <Link href="/community-partners">Community Partners</Link>
               </nav>

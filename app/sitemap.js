@@ -28,6 +28,22 @@ export default function sitemap() {
       changeFrequency: "monthly",
       priority: 0.9,
     },
+    ...[
+      "/cupping",
+      "/nutrition-therapy",
+      "/conditions",
+      "/conditions/pain-management",
+      "/conditions/headaches-migraines",
+      "/conditions/anxiety-stress-sleep",
+      "/conditions/digestive-health",
+      "/conditions/womens-health-fertility",
+      "/acupuncture-lakewood-co",
+    ].map((path) => ({
+      url: `${siteUrl}${path}`,
+      lastModified,
+      changeFrequency: "monthly",
+      priority: 0.8,
+    })),
     {
       url: `${siteUrl}/about`,
       lastModified,

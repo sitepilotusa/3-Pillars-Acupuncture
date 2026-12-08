@@ -18,8 +18,21 @@ const navItems = [
     label: "Services",
     submenu: [
       { label: "Acupuncture", href: "/acupuncture" },
+      { label: "Cupping", href: "/cupping" },
       { label: "Ayurveda", href: "/ayurveda" },
       { label: "Herbal Medicine", href: "/herbal-medicine" },
+      { label: "Nutrition Therapy", href: "/nutrition-therapy" },
+    ],
+  },
+  {
+    label: "Conditions",
+    submenu: [
+      { label: "All Conditions", href: "/conditions" },
+      { label: "Back, Neck & Joint Pain", href: "/conditions/pain-management" },
+      { label: "Headaches & Migraines", href: "/conditions/headaches-migraines" },
+      { label: "Anxiety, Stress & Sleep", href: "/conditions/anxiety-stress-sleep" },
+      { label: "Digestive Health", href: "/conditions/digestive-health" },
+      { label: "Women’s Health & Fertility", href: "/conditions/womens-health-fertility" },
     ],
   },
   {

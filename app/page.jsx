@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import ReviewsCarousel from "./components/ReviewsCarousel";
 import { createPageMetadata } from "./lib/seo";
 
@@ -17,9 +18,10 @@ export default function HomePage() {
           <div className="hero-content">
             <p className="hero-eyebrow">LASTING SOLUTIONS FOR HEALTH & VITALITY</p>
             <h1 className="hero-title">
-              <span>Acupuncture</span>
+              <span>Acupuncture & Ayurveda</span>
               <span>Herbal Medicine</span>
               <span>Nutrition Therapy</span>
+              <span className="hero-title-location">in Wheat Ridge, CO</span>
             </h1>
             <p className="hero-body">
               Reclaim your health with Acupuncture & Wellness Services in a safe and
@@ -179,7 +181,7 @@ export default function HomePage() {
                 and asthma. 3 Pillars specializes in &quot;Balance Method
                 Acupuncture,&quot; from the teachings of Dr. Richard Teh-Fu Tan.
               </p>
-              <a className="service-link" href="/contact">
+              <a className="service-link" href="/acupuncture">
                 LEARN MORE
                 <span className="cta-icon" aria-hidden="true">
                   <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -221,7 +223,7 @@ export default function HomePage() {
                 manage autoimmune and chronic illnesses, embodying the philosophy
                 of food as medicine for optimal health.
               </p>
-              <a className="service-link" href="/contact">
+              <a className="service-link" href="/nutrition-therapy">
                 LEARN MORE
                 <span className="cta-icon" aria-hidden="true">
                   <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -266,7 +268,7 @@ export default function HomePage() {
                 strengthen the immune system and boosts energy levels without side
                 effects compared to pharmaceutical drugs.
               </p>
-              <a className="service-link" href="/contact">
+              <a className="service-link" href="/herbal-medicine">
                 LEARN MORE
                 <span className="cta-icon" aria-hidden="true">
                   <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -350,7 +352,9 @@ export default function HomePage() {
                 className="condition-icon"
               />
               <div className="condition-content">
-                <h4 className="condition-title">Pain Management</h4>
+                <h4 className="condition-title">
+                  <Link href="/conditions/pain-management">Pain Management</Link>
+                </h4>
                 <p className="condition-text">
                   Effective relief for back, neck, & sciatic pain, knee pain, TMJ,
                   shoulder pain, carpal tunnel, fibromyalgia, arthritis, neuropathy.
@@ -364,7 +368,9 @@ export default function HomePage() {
                 className="condition-icon"
               />
               <div className="condition-content">
-                <h4 className="condition-title">Musculoskeletal Injuries</h4>
+                <h4 className="condition-title">
+                  <Link href="/conditions/pain-management">Musculoskeletal Injuries</Link>
+                </h4>
                 <p className="condition-text">
                   Treatment for sprains, strains, muscle tension, athletic injuries.
                 </p>
@@ -377,7 +383,9 @@ export default function HomePage() {
                 className="condition-icon"
               />
               <div className="condition-content">
-                <h4 className="condition-title">Digestive Health</h4>
+                <h4 className="condition-title">
+                  <Link href="/conditions/digestive-health">Digestive Health</Link>
+                </h4>
                 <p className="condition-text">
                   Solutions for constipation, hemorrhoids, IBS, acid reflux and
                   digestive disorders.
@@ -391,7 +399,9 @@ export default function HomePage() {
                 className="condition-icon"
               />
               <div className="condition-content">
-                <h4 className="condition-title">Mental Well-being</h4>
+                <h4 className="condition-title">
+                  <Link href="/conditions/anxiety-stress-sleep">Mental Well-being</Link>
+                </h4>
                 <p className="condition-text">
                   Support for stress, anxiety, depression, PTSD, trauma.
                 </p>
@@ -404,7 +414,9 @@ export default function HomePage() {
                 className="condition-icon"
               />
               <div className="condition-content">
-                <h4 className="condition-title">Women’s Health</h4>
+                <h4 className="condition-title">
+                  <Link href="/conditions/womens-health-fertility">Women’s Health</Link>
+                </h4>
                 <p className="condition-text">
                   Fertility, hormone balance, menstrual disorders, morning sickness,
                   labor induction.
@@ -445,7 +457,9 @@ export default function HomePage() {
                 className="condition-icon"
               />
               <div className="condition-content">
-                <h4 className="condition-title">Sleep Disorders</h4>
+                <h4 className="condition-title">
+                  <Link href="/conditions/anxiety-stress-sleep">Sleep Disorders</Link>
+                </h4>
                 <p className="condition-text">
                   Effective treatment for insomnia and other common sleep issues,
                   promoting better rest.
@@ -472,7 +486,9 @@ export default function HomePage() {
                 className="condition-icon"
               />
               <div className="condition-content">
-                <h4 className="condition-title">Headaches</h4>
+                <h4 className="condition-title">
+                  <Link href="/conditions/headaches-migraines">Headaches</Link>
+                </h4>
                 <p className="condition-text">Alleviating various types of headaches.</p>
               </div>
             </article>
@@ -481,7 +497,8 @@ export default function HomePage() {
           <p className="practitioner-footer">
             Alana’s comprehensive approach in Wheat Ridge, CO, combines acupuncture
             with her vast knowledge in nutrition and Ayurvedic medicine, offering
-            clients a unique path to healing and overall well-being.
+            clients a unique path to healing and overall well-being.{" "}
+            <Link href="/conditions">See all conditions we treat</Link>.
           </p>
         </div>
       </section>

@@ -49,18 +49,19 @@ const baseMetadata = {
   },
 };
 
-const createPageMetadata = ({ title, description, path, image }) => {
+const createPageMetadata = ({ title, absoluteTitle, description, path, image }) => {
   const pageImage = image || defaultImage;
   const absoluteUrl = resolveUrl(path);
+  const shareTitle = absoluteTitle || title;
 
   return {
-    title,
+    title: absoluteTitle ? { absolute: absoluteTitle } : title,
     description,
     alternates: {
       canonical: absoluteUrl,
     },
     openGraph: {
-      title,
+      title: shareTitle,
       description,
       url: absoluteUrl,
       siteName: businessName,
@@ -71,17 +72,19 @@ const createPageMetadata = ({ title, description, path, image }) => {
           url: pageImage,
           width: 1200,
           height: 630,
-          alt: title,
+          alt: shareTitle,
         },
       ],
     },
     twitter: {
       card: "summary_large_image",
-      title,
+      title: shareTitle,
       description,
       images: [pageImage],
     },
   };
 };
 
-export { baseMetadata, businessName, createPageMetadata, defaultImage, siteUrl };
+const scheduleUrl = "https://acusimple.com/access/10025/#/appointments/";
+
+export { baseMetadata, businessName, createPageMetadata, defaultImage, scheduleUrl, siteUrl };
